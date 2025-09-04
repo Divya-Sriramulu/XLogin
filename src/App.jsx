@@ -1,28 +1,27 @@
-import { useState } from 'react'
-import './App.css'
+import { useState } from 'react';
+import './App.css';
 
 function XLogin() {
-  
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if(!username || password){
+    // Correct validation: both fields must be filled
+    if (!username || !password) {
       setMessage("Both fields are required");
       return;
     }
-
-    if(username === "user" && password === "password"){
+    if (username === "user" && password === "password") {
       setMessage("Welcome, user!");
-    }else{
+    } else {
       setMessage("Invalid username or password");
     }
   };
-  return(
-     <div style={{ maxWidth: "300px", margin: "50px auto", fontFamily: "Arial" }}>
+
+  return (
+    <div style={{ maxWidth: "300px", margin: "50px auto", fontFamily: "Arial" }}>
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom: "10px" }}>
           <label htmlFor="username">Username</label>
@@ -35,7 +34,6 @@ function XLogin() {
             style={{ display: "block", width: "100%", padding: "5px" }}
           />
         </div>
-
         <div style={{ marginBottom: "10px" }}>
           <label htmlFor="password">Password</label>
           <input
@@ -47,16 +45,13 @@ function XLogin() {
             style={{ display: "block", width: "100%", padding: "5px" }}
           />
         </div>
-
         <button type="submit" style={{ padding: "5px 10px" }}>
           Submit
         </button>
       </form>
-
       {message && <p style={{ marginTop: "15px" }}>{message}</p>}
     </div>
   );
-
 }
 
 export default XLogin;
