@@ -10,7 +10,7 @@ function XLogin() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if(!(username || password)){
+    if(!username || password){
       setMessage("Both fields are required");
       return;
     }
