@@ -1,18 +1,19 @@
-import { useState } from 'react';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
 
-function XLogin() {
+function App() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Correct validation: both fields must be filled
+
     if (!username || !password) {
       setMessage("Both fields are required");
       return;
     }
+
     if (username === "user" && password === "password") {
       setMessage("Welcome, user!");
     } else {
@@ -21,37 +22,40 @@ function XLogin() {
   };
 
   return (
-    <div style={{ maxWidth: "300px", margin: "50px auto", fontFamily: "Arial" }}>
+    <div className="login-container">
       <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "10px" }}>
+        <div className="input-group">
           <label htmlFor="username">Username</label>
           <input
             type="text"
             id="username"
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-            style={{ display: "block", width: "100%", padding: "5px" }}
+            onChange={(e) => {
+              setUsername(e.target.value);
+              setMessage("");
+            }}
           />
         </div>
-        <div style={{ marginBottom: "10px" }}>
+
+        <div className="input-group">
           <label htmlFor="password">Password</label>
           <input
             type="password"
             id="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            style={{ display: "block", width: "100%", padding: "5px" }}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setMessage("");
+            }}
           />
         </div>
-        <button type="submit" style={{ padding: "5px 10px" }}>
-          Submit
-        </button>
+
+        <button type="submit">Submit</button>
       </form>
-      {message && <p style={{ marginTop: "15px" }}>{message}</p>}
+
+      {message && <p className="message">{message}</p>}
     </div>
   );
 }
 
-export default XLogin;
+export default App;
